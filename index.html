@@ -160,14 +160,16 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:0;height:46%;p
 .snd:active{transform:translateY(2px)}
 .row .btn{min-width:98px;font-size:16px;padding:10px 12px}
 .row .t b{font-size:17px}
-.rb:nth-child(5){background:linear-gradient(#b6c0e6,#6c78ab)}
+.rb:nth-child(5){background:linear-gradient(#5ff0e0,#139aa8)}
+.rb:nth-child(6){background:linear-gradient(#b6c0e6,#6c78ab)}
 .tabs{gap:10px}
 input[type=range]{width:100%;height:26px;accent-color:#ff9a1c;margin-top:6px}
 #win[data-t="0"] .winbox{background:linear-gradient(#ffc04d,#ff7a1a)}
 #win[data-t="1"] .winbox{background:linear-gradient(#52de7c,#1fa84f)}
 #win[data-t="2"] .winbox{background:linear-gradient(#6fb8ff,#2c6be0)}
 #win[data-t="3"] .winbox{background:linear-gradient(#c88bff,#8a3ce0)}
-#win[data-t="4"] .winbox{background:linear-gradient(#b6c0e6,#6c78ab)}
+#win[data-t="4"] .winbox{background:linear-gradient(#5fe9dc,#1596a6)}
+#win[data-t="5"] .winbox{background:linear-gradient(#b6c0e6,#6c78ab)}
 .bagp.full{border-color:#ff3b4a;box-shadow:0 4px 0 var(--line),0 0 16px #ff3b4a}
 .bagp.full .ci{animation:wig .3s ease-in-out infinite alternate}
 .bagp.full .bar i{background:repeating-linear-gradient(45deg,#ff5d6c 0 10px,#e0283a 10px 20px);background-size:28px 28px}
@@ -200,6 +202,31 @@ input[type=range]{width:100%;height:26px;accent-color:#ff9a1c;margin-top:6px}
 #ago:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
 #amsg{min-height:26px;margin-top:10px;color:#e0283a;font-weight:700}#amsg.ok{color:#2c6be0}
 #ahint{display:block;opacity:.75;margin-top:2px}
+.tabs{gap:8px}
+.lbtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+.lbt{flex:none;min-width:80px;font:700 13px 'Fredoka','Trebuchet MS',sans-serif;color:var(--ink);background:var(--card2);border:3px solid var(--line);border-radius:14px;padding:5px 8px;box-shadow:0 3px 0 var(--line);cursor:pointer;display:flex;flex-direction:column;align-items:center;touch-action:manipulation}
+.lbt span{font-size:22px;line-height:1.1}
+.lbt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.lbt.on{background:linear-gradient(#ffe36a,#ffac1c);color:#1d2340;transform:translateY(-2px)}
+.lbtop{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;font-size:20px}
+.lbtop .btn{padding:4px 10px;font-size:14px;min-width:0}
+.lbrow{display:flex;align-items:center;gap:10px;background:var(--card2);border:3px solid var(--line);border-radius:16px;padding:6px 10px;margin-bottom:8px;box-shadow:0 3px 0 var(--line)}
+.lbrow .rk{width:42px;height:42px;flex:none;display:grid;place-items:center;font-size:18px;font-weight:700;border:3px solid var(--line);border-radius:50%;background:#fff;color:#1d2340}
+.lbrow .nm{flex:1;min-width:0;font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbrow .vl{font-weight:700;font-size:18px;text-align:right;white-space:nowrap}
+.lbrow.r1,.lbrow.r2,.lbrow.r3{color:#1d2340}
+.lbrow.r1{background:linear-gradient(#fff3b5,#ffcf3f)}
+.lbrow.r2{background:linear-gradient(#f6f8ff,#bcc7e8)}
+.lbrow.r3{background:linear-gradient(#ffe3c8,#e8955a)}
+.lbrow.r1 .rk,.lbrow.r2 .rk,.lbrow.r3 .rk{font-size:24px;background:radial-gradient(#fff,#ffe58a)}
+.lbrow.r1{animation:glow 2s ease-in-out infinite}
+.lbrow.me{outline:4px solid #3d8bff;outline-offset:1px}
+.lbrow.me .nm::after{content:" (you)";opacity:.7;font-size:13px}
+.lbmsg{text-align:center;padding:24px 8px;font-weight:700;opacity:.85}
+.nin{width:100%;margin:4px 0 2px;font:700 16px 'Fredoka','Trebuchet MS',sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:12px;padding:6px 10px;outline:0;user-select:text;-webkit-user-select:text}
+.nin:focus{border-color:#3d8bff}
+.lbrow .rk.s{font-size:13px}
+.lbdots{text-align:center;font-weight:700;opacity:.6;font-size:22px;line-height:.6;margin:-2px 0 8px}
 </style>
 </head>
 <body>
@@ -228,11 +255,11 @@ const PETS=[{n:'Slime',e:'🟢',r:'Common',g:1},{n:'Bunny',e:'🐰',r:'Common',g
 const EGGS=[{n:'Meadow Egg',e:'🥚',c:250,d:[[0,40],[1,40],[2,10],[3,10]]},{n:'Crystal Egg',e:'🔮',c:5000,d:[[8,30],[2,18],[3,18],[9,19],[5,15]]},{n:'Magma Egg',e:'🌋',c:6e4,d:[[10,40],[11,25],[4,20],[5,11],[6,4]]},{n:'Frozen Egg',e:'🧊',c:8e5,d:[[12,35],[13,30],[5,15],[14,12],[7,8]]},{n:'Cosmic Egg',e:'🪐',c:1e7,d:[[15,35],[16,30],[6,20],[7,14.95],[17,.05]]}];
 const UP={
  pick:{n:'Pickaxe',e:'⛏️',base:15,gr:1.3,max:40,d:l=>`+1 gem per click (now ${1+l})`},
- bag:{n:'Backpack',e:'🎒',base:25,gr:1.33,max:40,d:l=>`+30 capacity (now ${50+30*l})`},
+ bag:{n:'Backpack',e:'🎒',base:25,gr:1.33,max:40,d:l=>`+30 capacity (now ${fmt(50+30*l)})`},
  slots:{n:'Pet Slots',e:'🐾',base:3000,gr:4,max:5,d:l=>`Equip more pets (now ${3+l})`}
 };
-const TABS=['⛏️ Upgrades','🥚 Pets','🗺️ Zones','✨ Rebirth','⚙️ Settings'];
-const def=()=>({coins:0,bagGems:0,pick:0,bag:0,slots:0,auto:0,zone:0,unlocked:0,pets:{},reb:0,total:0,last:Date.now()});
+const TABS=['⛏️ Upgrades','🥚 Pets','🗺️ Zones','✨ Rebirth','🏆 Ranking','⚙️ Settings'];
+const def=()=>({coins:0,bagGems:0,pick:0,bag:0,slots:0,auto:0,zone:0,unlocked:0,pets:{},reb:0,total:0,life:0,last:Date.now()});
 let s=def(),tab=-1,lt=Date.now(),sv=0,rstArm=0;
 let DB=null,uid=null,cloud=false,canSave=false,st=0,lastJ='';
 const $=i=>document.getElementById(i);let eqk='';let AC,cfg={mus:1,sfx:1,mv:.5,sv:.7,fx:1};
@@ -245,23 +272,45 @@ function sched(){while(mt<AC.currentTime+.6){const st=mi%32,n=MEL[st];if(n!=null
 function music(){clearInterval(mtimer);mtimer=0;if(mg)mg.gain.value=0;if(!cfg.mus)return;try{ac();if(!mg){mg=AC.createGain();mg.connect(AC.destination)}mg.gain.value=cfg.mv*.25;mt=AC.currentTime+.1;mtimer=setInterval(sched,200)}catch(e){}}
 function eggPets(e){let t=0;for(const k in e.o)t+=e.o[k];return PETS.filter(p=>e.o[p.r]).map(p=>{const n=PETS.filter(q=>q.r===p.r).length;return `<span class="chip ${p.r}">${p.e} ${p.n} ${+(e.o[p.r]/t*100/n).toFixed(1)}%</span>`}).join('')}
 function eggDrops(e){return e.d.map(x=>{const p=PETS[x[0]];return `<span class="chip ${p.r}">${p.e} ${p.n} ${x[1]}%</span>`}).join('')}
-function sfxUI(a){if(['tab','zn','snd','tm','ts','tf'].includes(a))beep(520,.05,'triangle',.05)}
+function sfxUI(a){if(['tab','zn','snd','tm','ts','tf','lb','lbr'].includes(a))beep(520,.05,'triangle',.05)}
 function setHTML(){const sl=(k,l,v)=>`<div class="row"><div class="t"><b>${l}</b><input type="range" min="0" max="100" value="${Math.round(v*100)}" data-s="${k}"></div></div>`;const tg=(a,ic,l,on)=>`<div class="row"><div class="ic">${ic}</div><div class="t"><b>${l}</b></div><button class="btn ${on?'g':'r'}" data-a="${a}">${on?'ON':'OFF'}</button></div>`;
- return tg('tm','🎵','Music',cfg.mus)+sl('mv','Music volume',cfg.mv)+tg('ts','🔔','Sound effects',cfg.sfx)+sl('sv','Effects volume',cfg.sv)+tg('tf','✨','Particles',cfg.fx)+`<div class="row"><div class="ic">🚪</div><div class="t"><b>Log out</b></div><button class="btn p" data-a="logout">Log out</button></div>`}
+ return `<div class="row"><div class="ic">👤</div><div class="t"><b>Nickname</b><input class="nin" id="nin" maxlength="16" autocomplete="off" value="${esc(FB.nick||'')}"></div><button class="btn g" data-a="nick">Save</button></div>`+tg('tm','🎵','Music',cfg.mus)+sl('mv','Music volume',cfg.mv)+tg('ts','🔔','Sound effects',cfg.sfx)+sl('sv','Effects volume',cfg.sv)+tg('tf','✨','Particles',cfg.fx)+`<div class="row"><div class="ic">🚪</div><div class="t"><b>Log out</b></div><button class="btn p" data-a="logout">Log out</button></div>`}
 document.addEventListener('input',e=>{const k=e.target.dataset.s;if(!k)return;cfg[k]=+e.target.value/100;savecfg();if(mg)mg.gain.value=cfg.mv*.25});
 document.addEventListener('pointerdown',()=>{if(cfg.mus&&!mtimer)music()});
 function beep(f,d=.08,t='square',v=.05){if(!cfg.sfx)return;try{ac();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v*cfg.sv*1.6;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
 function burst(x,y,em,n=7){if(!cfg.fx)return;for(let i=0;i<n;i++){const p=document.createElement('div');p.className='pt';p.textContent=em;p.style.left=x+'px';p.style.top=y+'px';p.style.setProperty('--dx',(Math.random()*160-80)+'px');p.style.setProperty('--dy',(-30-Math.random()*90)+'px');p.style.setProperty('--r',(Math.random()*360-180)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),800)}}
 function reveal(p,r){const o=document.createElement('div');o.id='ov';o.innerHTML='<div class="eggbig">🥚</div>';document.body.appendChild(o);setTimeout(()=>{o.innerHTML=`<div class="rv ${r}"><div class="pe">${p.e}</div><b>${p.n}</b><div class="rr">${r}</div><div>${p.g} gems/s</div><button class="btn g">Awesome!</button></div>`;o.querySelector('button').onclick=()=>o.remove();burst(innerWidth/2,innerHeight/2,r==='Mythic'?'💫':r==='Legendary'?'⭐':'✨',12);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle',.07),i*110))},1000)}
-const fmt=n=>{n=Math.floor(n);if(n<1e3)return''+n;const u=['K','M','B','T'];let i=-1,v=n;while(v>=1e3&&i<3){v/=1e3;i++}return(v<10?v.toFixed(2):v<100?v.toFixed(1):Math.floor(v))+u[i]};
+const fmt=n=>{n=Math.floor(n);if(n<1e3)return''+n;const u=['K','M','B','T','Qa','Qi'];let i=-1,v=n;while(v>=1e3&&i<5){v/=1e3;i++}return(+(v<10?v.toFixed(2):v<100?v.toFixed(1):Math.floor(v)))+u[i]};
+const fmtD=n=>n<1e3?''+(+(+n).toFixed(1)):fmt(n);
 const mult=()=>1+0.1*s.reb, cap=()=>50+30*s.bag, power=()=>1+s.pick, zv=()=>Z[s.zone].v;
 const upCost=k=>Math.ceil(UP[k].base*Math.pow(UP[k].gr,s[k]));
 const rebCost=()=>2e6*Math.pow(3,s.reb);
 function equipped(){const a=[];PETS.forEach((p,i)=>{for(let k=0;k<(s.pets[i]||0);k++)a.push(p)});a.sort((x,y)=>y.g-x.g);return a.slice(0,3+s.slots)}
 const gps=()=>equipped().reduce((t,p)=>t+p.g,0);
+const LB=[{f:'coins',n:'Richest',e:'🪙',u:v=>fmt(v)},{f:'power',n:'Pet Power',e:'🐾',u:v=>fmtD(v)+' /s'}];
+let lbCat=0,lbCache={},lbBusy={},lbPubP=null;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function stats(){return{coins:Math.floor(s.life),power:+gps().toFixed(1)}}
+function pubNow(){try{lbPubP=FB.pub?FB.pub(stats(),1):null}catch(e){}}
+function chNick(){const n=($('nin').value||'').trim();if(n===FB.nick)return toast('That is already your nickname');
+ if(!/^[A-Za-z0-9_]{3,16}$/.test(n))return toast('Nickname: 3-16 letters, numbers or _');
+ Promise.resolve(FB.setNick(n)).then(()=>{lbCache={};pubNow();toast('Nickname changed to '+n+' ✅');render()}).catch(e=>toast(e&&e.message==='taken'?'That nickname is taken':e&&e.message==='wait'?'You can change your nickname again in '+e.days+(e.days>1?' days':' day'):'Could not change nickname. Try again.'))}
+function loadLB(f){lbBusy[f]=1;Promise.resolve(lbPubP).catch(()=>{}).then(()=>FB.top(f)).then(async r=>{let rank=0;const v=stats()[f];if(!r.filter(x=>(x[f]||0)>0).some(x=>x.uid===FB.uid)&&FB.rank){try{rank=await FB.rank(f,v)}catch(e){}}lbCache[f]={t:Date.now(),rows:r,rank}}).catch(()=>{lbCache[f]={t:Date.now(),rows:[],err:1}}).then(()=>{lbBusy[f]=0;if(tab===4)render()})}
+function lbHTML(){const c=LB[lbCat],ch=lbCache[c.f];
+ if((!ch||Date.now()-ch.t>30000)&&!lbBusy[c.f])loadLB(c.f);
+ let h='<div class="lbtabs">'+LB.map((x,i)=>`<button class="lbt${i===lbCat?' on':''}" data-a="lb" data-i="${i}"><span>${x.e}</span>${x.n}</button>`).join('')+'</div>';
+ h+=`<div class="lbtop"><b>${c.e} ${c.n}</b><button class="btn y" data-a="lbr">🔄 Refresh</button></div>`;
+ if(!ch)return h+'<div class="lbmsg">Loading...</div>';
+ if(ch.err)return h+'<div class="lbmsg">Could not load the ranking. Try again later.</div>';
+ const rows=ch.rows.filter(r=>(r[c.f]||0)>0);
+ if(!rows.length)return h+'<div class="lbmsg">No players yet. Be the first!</div>';
+ const me=FB.nick,myid=FB.uid,mine=stats(),med=['🥇','🥈','🥉'];
+ h+=rows.map((r,i)=>`<div class="lbrow${i<3?' r'+(i+1):''}${r.uid===myid?' me':''}"><div class="rk">${i<3?med[i]:i+1}</div><div class="nm">${esc(r.nick||'???')}</div><div class="vl">${c.u(r[c.f]||0)}</div></div>`).join('');
+ if(!rows.some(r=>r.uid===myid))h+=`${ch.rank!==11?'<div class="lbdots">⋯</div>':''}<div class="lbrow me"><div class="rk${(ch.rank?fmt(ch.rank):'–').length>=3?' s':''}">${ch.rank?fmt(ch.rank):'–'}</div><div class="nm">${esc(me)}</div><div class="vl">${c.u(mine[c.f])}</div></div>`;
+ return h}
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,2600)}
-function sell(){if(s.bagGems<1)return 0;const c=Math.floor(s.bagGems)*zv()*mult();s.coins+=c;s.total+=c;s.bagGems=0;return c}
-function addGems(g){if(s.auto){const c=g*zv()*mult();s.coins+=c;s.total+=c;return}s.bagGems=Math.min(cap(),s.bagGems+g)}
+function sell(){if(s.bagGems<1)return 0;const c=Math.floor(s.bagGems)*zv()*mult();s.coins+=c;s.total+=c;s.life+=c;s.bagGems=0;return c}
+function addGems(g){if(s.auto){const c=g*zv()*mult();s.coins+=c;s.total+=c;s.life+=c;return}s.bagGems=Math.min(cap(),s.bagGems+g)}
 function away(sec,eff){const g=gps()*sec*eff;if(g<=0)return;const b=s.coins;
  if(s.auto)addGems(g);else{s.bagGems=Math.min(cap(),s.bagGems+g)}return s.coins-b}
 function mine(ev){let g=power();if(!s.auto&&s.bagGems>=cap()){toast('Backpack full! Sell your gems 🎒');return}
@@ -273,7 +322,7 @@ function hatch(i){const e=EGGS[i];if(s.coins<e.c)return;s.coins-=e.c;
  const pick=[PETS[id],id],rar=PETS[id].r;
  s.pets[pick[1]]=(s.pets[pick[1]]||0)+1;reveal(pick[0],rar);}
 function act(a,i){i=+i;const c0=s.coins;sfxUI(a);
- if(a==='tab'){tab=(tab===i?-1:i)}
+ if(a==='tab'){tab=(tab===i?-1:i);if(tab===4)pubNow()}
  else if(a==='sell'){const c=sell();if(c){toast('Sold for 🪙 '+fmt(c));burst(innerWidth/2,innerHeight*.45,'🪙',14);beep(880,.1,'square',.04);setTimeout(()=>beep(1175,.16,'square',.04),90)}}
  else if(a==='up'){const k=['pick','bag','slots'][i];if(s[k]<UP[k].max&&s.coins>=upCost(k)){s.coins-=upCost(k);s[k]++}}
  else if(a==='auto'){if(!s.auto&&s.coins>=400){s.coins-=400;s.auto=1;toast('Auto-Sell on! Perfect for AFK 💤')}}
@@ -283,9 +332,12 @@ function act(a,i){i=+i;const c0=s.coins;sfxUI(a);
  else if(a==='ts'){cfg.sfx=cfg.sfx?0:1;savecfg()}
  else if(a==='tf'){cfg.fx=cfg.fx?0:1;savecfg()}
  else if(a==='logout'){Promise.resolve(doSave()).then(()=>FB.logout())}
+ else if(a==='lb'){lbCat=i}
+ else if(a==='lbr'){lbCache={};pubNow()}
+ else if(a==='nick'){chNick()}
  else if(a==='egg')hatch(i);
  else if(a==='zone'){if(i<=s.unlocked){s.zone=i}else if(i===s.unlocked+1&&s.coins>=Z[i].c){s.coins-=Z[i].c;s.unlocked=i;s.zone=i;toast('Unlocked '+Z[i].n+'!')}}
- else if(a==='rebirth'){if(s.reb<10&&s.coins>=rebCost()){const k={reb:s.reb+1,pets:s.pets,last:Date.now()};s=Object.assign(def(),k);toast('Rebirth! Multiplier x'+mult().toFixed(1)+' ✨')}}
+ else if(a==='rebirth'){if(s.reb<10&&s.coins>=rebCost()){const k={reb:s.reb+1,pets:s.pets,life:s.life,last:Date.now()};s=Object.assign(def(),k);toast('Rebirth! Multiplier x'+mult().toFixed(1)+' ✨')}}
  else if(a==='reset'){if(!rstArm){rstArm=1;$('rst').textContent='Tap again to erase everything';setTimeout(()=>{rstArm=0;$('rst').textContent='Reset save'},3000);return}s=def();rstArm=0;$('rst').textContent='Reset save'}
  render();save();if(s.coins<c0&&a!=='sell'){beep(660,.08,'square',.05);setTimeout(()=>beep(990,.14,'square',.05),70)}}
 function btn(cls,txt,cost,a,i,ok){return`<button class="btn ${cls}${ok?'':' dis'}" data-a="${a}" data-i="${i}" data-cost="${cost}">${txt}</button>`}
@@ -297,7 +349,7 @@ function render(){
   h+=`<div class="row"><div class="ic">💤</div><div class="t"><b>Auto-Sell ${s.auto?'(ON)':''}</b><small>Gems sell instantly, so pets keep earning while you are away</small></div>${s.auto?'':btn('p','🪙 400',400,'auto',0,s.coins>=400)}</div>`;
  }else if(tab===1){
   h+=EGGS.map((e,i)=>i!==s.zone?'':`<div class="row"><div class="ic">${e.e}</div><div class="t"><b>${e.n}</b><small>${eggDrops(e)}</small></div>${btn('y','🪙 '+fmt(e.c),e.c,'egg',i,s.coins>=e.c)}</div>`).join('');
-  const eq=equipped();h+=`<small>Every zone has its own egg. Switch zones with the arrows to hatch different pets.</small><h3>Your best pets (${gps().toFixed(1)} gems/s)</h3><div class="grid">`;
+  const eq=equipped();h+=`<h3>Your best pets (${fmtD(gps())} gems/s)</h3><div class="grid">`;
   const own=eq;
   for(let j=0;j<3+s.slots;j++){const p=own[j];h+=p?`<div class="pet ${p.r}"><span>${p.e}</span>${p.n}<br>${p.g}/s</div>`:'<div class="pet"><span>➕</span>Empty<br>Hatch an egg</div>'}h+='</div>';
  }else if(tab===2){
@@ -305,12 +357,12 @@ function render(){
  }else{
   h+=`<div class="row"><div class="ic">✨</div><div class="t"><b>Rebirth ${s.reb}/10${s.reb>=10?' (MAX)':''}</b><small>Resets everything. You only keep your pets. Every rebirth gives +10% coins forever (now x${mult().toFixed(1)}, next x${(mult()+.1).toFixed(1)}).</small></div>${s.reb>=10?'<b>MAX</b>':btn('p','🪙 '+fmt(rebCost()),rebCost(),'rebirth',0,s.coins>=rebCost())}</div>`;
  }
- if(tab===4)h=setHTML();$('panel').innerHTML=h;$('win').dataset.t=tab;$('win').classList.toggle('open',tab>=0);$('wt').textContent=(TABS[tab]||'').split(' ').slice(1).join(' ');ui()}
+ if(tab===4)h=lbHTML();if(tab===5)h=setHTML();$('panel').innerHTML=h;$('win').dataset.t=tab;$('win').classList.toggle('open',tab>=0);$('wt').textContent=(TABS[tab]||'').split(' ').slice(1).join(' ');ui()}
 function ui(){
  $('coins').textContent=fmt(s.coins);$('mult').textContent=' x'+mult().toFixed(1)+' coin boost';
  $('bagt').textContent=s.auto?'Auto-selling':fmt(s.bagGems)+' / '+fmt(cap());
  $('bagb').style.width=(s.auto?100:s.bagGems/cap()*100)+'%';
- $('gps').textContent=gps().toFixed(1)+' gems/s from pets';
+ $('gps').textContent=fmtD(gps())+' gems/s from pets';
  $('zname').textContent=Z[s.zone].n+' · 🪙'+zv()+'/gem';$('ore').textContent=Z[s.zone].e;document.body.dataset.z=s.zone;
  const ek=equipped().map(p=>p.e).join('');if(ek!==eqk){eqk=ek;$('eq').innerHTML=equipped().map((p,i)=>`<span style="animation-delay:${i*.17}s">${p.e}</span>`).join('')}
  const sb=$('sellbtn');sb.style.display=s.auto?'none':'block';sb.classList.toggle('full',s.bagGems>=cap());
@@ -338,37 +390,53 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)doSave()});
 let ok2=false;
 async function loadSave(){let d=null;try{d=await FB.load();ok2=true}catch(e){toast('Could not load your save. Reload the page.')}
- if(d){if(d.cfg)Object.assign(cfg,d.cfg);delete d.cfg;s=Object.assign(def(),d)}
+ if(d){if(d.cfg)Object.assign(cfg,d.cfg);delete d.cfg;s=Object.assign(def(),d);s.life=Math.max(s.life||0,s.total||0)}
  cloud=ok2;lastJ=JSON.stringify(Object.assign({},s,{cfg:cfg},{last:0}))}
-function doSave(){s.last=Date.now();if(!ok2)return Promise.resolve();const o=JSON.parse(JSON.stringify(Object.assign({},s,{cfg:cfg}))),j=JSON.stringify(Object.assign({},o,{last:0}));if(j===lastJ)return Promise.resolve();lastJ=j;return FB.save(o).catch(()=>{lastJ='';toast('Save failed. Retrying...')})}
+function doSave(){s.last=Date.now();if(!ok2)return Promise.resolve();try{if(FB.pub)FB.pub(stats())}catch(e){}const o=JSON.parse(JSON.stringify(Object.assign({},s,{cfg:cfg}))),j=JSON.stringify(Object.assign({},o,{last:0}));if(j===lastJ)return Promise.resolve();lastJ=j;return FB.save(o).catch(()=>{lastJ='';toast('Save failed. Retrying...')})}
 (async function init(){await window.authReady;await loadSave();lt=Date.now();const sec=Math.min((Date.now()-s.last)/1000,7200);
  if(sec>10){const r=away(sec,.5);toast(s.auto?`Welcome back! Pets earned 🪙 ${fmt(r)} while you were away`:'Welcome back! Your pets filled your backpack 🎒')}
  render();setInterval(tick,100);if(!cloud)setTimeout(()=>toast('Cloud save unavailable. Saving only in this browser.'),sec>10?3200:300)})();
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,collection,query,orderBy,limit,getDocs,where,writeBatch,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 // ====== PASTE YOUR FIREBASE CONFIG HERE (replace the 4 PASTE_ values) ======
 const firebaseConfig={apiKey:"AIzaSyC2c5DECeLnnWA0GaaMCka5lc3N_eWdCeM",authDomain:"gem-mining-simulator.firebaseapp.com",projectId:"gem-mining-simulator",storageBucket:"gem-mining-simulator.firebasestorage.app",messagingSenderId:"87466327277",appId:"1:87466327277:web:d670fc04610666295660e4",measurementId:"G-F2H78E8XMK"};
 // ===========================================================================
 const $a=i=>document.getElementById(i),msg=t=>{$a('amsg').textContent=t;$a('amsg').classList.remove('ok')};
 let auth,fs;
 try{if(firebaseConfig.apiKey.startsWith('PASTE'))throw 0;const app=initializeApp(firebaseConfig);auth=getAuth(app);fs=getFirestore(app)}catch(e){msg('Firebase is not set up yet. Paste your config in the file.')}
-window.FB={nick:'',load:async()=>{const d=await getDoc(doc(fs,'saves',auth.currentUser.uid));return d.exists()?d.data():null},save:o=>setDoc(doc(fs,'saves',auth.currentUser.uid),o),logout:async()=>{await signOut(auth);location.reload()}};
+let lastPub=0,lastPubJ='';
+window.FB={get uid(){return auth&&auth.currentUser?auth.currentUser.uid:''},get nick(){const u=auth&&auth.currentUser;return u?(u.displayName||u.email.split('@')[0]):''},load:async()=>{const d=await getDoc(doc(fs,'saves',auth.currentUser.uid));return d.exists()?d.data():null},save:o=>setDoc(doc(fs,'saves',auth.currentUser.uid),o),logout:async()=>{await signOut(auth);location.reload()},
+ pub:(o,force)=>{const j=JSON.stringify(Object.assign({n:window.FB.nick},o));if(!auth.currentUser||(!force&&(j===lastPubJ||Date.now()-lastPub<20000)))return;lastPub=Date.now();lastPubJ=j;return setDoc(doc(fs,'lb',auth.currentUser.uid),Object.assign({nick:window.FB.nick},o,{t:Date.now()})).catch(()=>{lastPubJ=''})},
+ setNick:async n=>{const u=auth.currentUser,nk=n.toLowerCase(),ok=(window.FB.nick||'').toLowerCase();
+  const [na,nb]=await Promise.all([getDoc(doc(fs,'nicks',nk)),ok?getDoc(doc(fs,'nicks',ok)):Promise.resolve(null)]);
+  const mine=nb&&nb.exists()&&nb.data().uid===u.uid;
+  if(mine){const left=(nb.data().t||0)+7*864e5-Date.now();if(left>0){const e=new Error('wait');e.days=Math.ceil(left/864e5);throw e}}
+  if(na.exists()&&na.data().uid!==u.uid)throw new Error('taken');
+  const bt=writeBatch(fs);bt.set(doc(fs,'nicks',nk),{mail:u.email,uid:u.uid,t:Date.now()});
+  if(mine&&ok!==nk)bt.delete(doc(fs,'nicks',ok));
+  await bt.commit();await updateProfile(u,{displayName:n})},
+ rank:async(f,v)=>{const r=await getCountFromServer(query(collection(fs,'lb'),where(f,'>',v)));return r.data().count+1},
+ top:async f=>{const r=await getDocs(query(collection(fs,'lb'),orderBy(f,'desc'),limit(10)));return r.docs.map(d=>Object.assign(d.data(),{uid:d.id}))}};
 const mail=n=>n.toLowerCase()+'@gemminer.game';
 async function go(reg){if(!auth)return msg('Firebase is not set up yet. Paste your config in the file.');
  const n=$a('anick').value.trim(),p=$a('apass').value;
  if(!/^[A-Za-z0-9_]{3,16}$/.test(n))return msg('Nickname: 3-16 letters, numbers or _');
  if(p.length<6)return msg('Password needs at least 6 characters');
  msg('Please wait...');$a('amsg').classList.add('ok');
- try{await(reg?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,mail(n),p)}
+ try{const k=n.toLowerCase();let em=mail(n),x=null;try{x=await getDoc(doc(fs,'nicks',k))}catch(e){}
+ if(reg&&x&&x.exists())return msg('That nickname is already taken');
+ if(!reg&&x&&x.exists()&&x.data().mail)em=x.data().mail;
+ const cr=await(reg?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,p);
+ if(reg){try{await updateProfile(cr.user,{displayName:n})}catch(e){}try{await setDoc(doc(fs,'nicks',k),{mail:em,uid:cr.user.uid,t:0})}catch(e){}}}
  catch(e){const c=e.code||'';msg(c.includes('email-already')?'That nickname is already taken':(c.includes('credential')||c.includes('password')||c.includes('user-not-found'))?'Wrong nickname or password':c.includes('network')?'No connection':'Error: '+c)}}
 let isReg=false;const setMode=m=>{isReg=m;$a('tlog').classList.toggle('on',!m);$a('treg').classList.toggle('on',m);$a('ago').textContent=m?'Create account & play':'Play!';$a('apass').autocomplete=m?'new-password':'current-password';msg('')};
 $a('tlog').onclick=()=>setMode(false);$a('treg').onclick=()=>setMode(true);$a('ago').onclick=()=>go(isReg);
 $a('aeye').onclick=()=>{const q=$a('apass');q.type=q.type==='password'?'text':'password'};
 $a('apass').onkeydown=e=>{if(e.key==='Enter')go(isReg)};
-if(auth)onAuthStateChanged(auth,u=>{if(u){FB.nick=u.email.split('@')[0];$a('auth').style.display='none';window.authOK()}else $a('auth').style.display='grid'});
+if(auth)onAuthStateChanged(auth,u=>{if(window.TESTMODE)return;if(u){$a('auth').style.display='none';window.authOK()}else $a('auth').style.display='grid'});
 </script>
 </body>
 </html>
